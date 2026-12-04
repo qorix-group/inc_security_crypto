@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-design.min.css?v=6a604523" />
@@ -421,6 +421,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../detailed_design/index.html">Detailed Design</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mediator/docs/index.html">Mediator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../data_manager/docs/index.html">Data Manager</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../common/storage/docs/index.html">Common Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../../../crypto/components/crypto/architecture/key_management_architecture.html">Key Management Architecture</a></li>
@@ -511,7 +512,7 @@
                   
   <section id="certificate-management-requirements">
 <h1>Certificate Management Requirements<a class="headerlink" href="#certificate-management-requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-8ec049e0">
+<div class="need_container docutils container" id="SNCB-4ce36c51">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__crypto_cert_management_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -563,7 +564,7 @@ component contract.</p>
 </section>
 <section id="functional-requirements">
 <h2>Functional requirements<a class="headerlink" href="#functional-requirements" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-03539cdf">
+<div class="need_container docutils container" id="SNCB-ecbb272d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_management__slots">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -610,7 +611,7 @@ handler.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-951892c4">
+<div class="need_container docutils container" id="SNCB-3d37c1ea">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_management__parse">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -657,7 +658,7 @@ Parsing shall be supplied through the narrow <code class="docutils literal notra
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1541d251">
+<div class="need_container docutils container" id="SNCB-0987a57e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_mgmt__parser_authority">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -708,7 +709,7 @@ than replaced by another provider.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-53e152fa">
+<div class="need_container docutils container" id="SNCB-53baa9b6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_mgmt__trust_stores">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -755,7 +756,7 @@ caches.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3fc7fba7">
+<div class="need_container docutils container" id="SNCB-6a0ff34a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_mgmt__tstr_cnsstncy">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -802,7 +803,7 @@ trust store’s anchor and CRL caches shall observe a complete anchor set.</p></
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-934e4c34">
+<div class="need_container docutils container" id="SNCB-49ef9624">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_management__persistence">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -849,7 +850,7 @@ shall be written atomically.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-82385665">
+<div class="need_container docutils container" id="SNCB-ca584ae8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_mgmt__access_control">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -883,6 +884,54 @@ authorized client UID. Empty write allowlists shall not grant access.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__crypto_cert_mgmt__access_control" title="comp_req__crypto_cert_mgmt__access_control">comp_req__crypto_cert_mgmt__access_control</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Component Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-60d2f318">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__crypto_cert_mgmt__public_key_export">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Export a certificate's public key only for the certificate it describes</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">cert_management</span></span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Functional</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/component_architecture.html#comp__crypto_cert_management" title="comp_req__crypto_cert_mgmt__public_key_export">comp__crypto_cert_management</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The component shall write the public key of a certificate to a caller’s
+buffer only when the certificate node still holds the certificate whose
+SHA-256 fingerprint the caller presents. For any other certificate it shall
+refuse the request and leave the caller’s buffer unchanged.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#comp_req__crypto_cert_mgmt__public_key_export" title="comp_req__crypto_cert_mgmt__public_key_export">comp_req__crypto_cert_mgmt__public_key_export</a></span></span></div>
 </div>
 </td>
 <td class="footer" colspan="2"><div class="needs_footer line-block">

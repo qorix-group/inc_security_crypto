@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-design.min.css?v=6a604523" />
@@ -421,6 +421,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../detailed_design/index.html">Detailed Design</a></li>
 </ul>
 </details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mediator/docs/index.html">Mediator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../data_manager/docs/index.html">Data Manager</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../common/storage/docs/index.html">Common Storage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../../../crypto/components/crypto/architecture/key_management_architecture.html">Key Management Architecture</a></li>
@@ -513,7 +514,7 @@
 <span id="crypto-cert-management-design-decisions"></span><h1>Design Decisions<a class="headerlink" href="#design-decisions" title="Link to this heading">#</a></h1>
 <section id="trust-stores-reference-certificate-slots-not-raw-paths">
 <h2>Trust Stores Reference Certificate Slots, Not Raw Paths<a class="headerlink" href="#trust-stores-reference-certificate-slots-not-raw-paths" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-05545490">
+<div class="need_container docutils container" id="SNCB-2109671b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__ts_ref_slots">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -649,7 +650,7 @@ slot entry and a trust-store membership entry.</p></li>
 </section>
 <section id="trust-store-notification-is-owned-by-certmanagementservice-not-certslotmanager">
 <h2>Trust-Store Notification Is Owned by CertManagementService, Not CertSlotManager<a class="headerlink" href="#trust-store-notification-is-owned-by-certmanagementservice-not-certslotmanager" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-ad242e2f">
+<div class="need_container docutils container" id="SNCB-d6cbd004">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__notify_ownership">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -799,7 +800,7 @@ kind of slot-state change would need to extend rather than reuse wholesale.</p><
 </section>
 <section id="crl-co-located-with-the-certificate-slot">
 <h2>CRL Co-located with the Certificate Slot<a class="headerlink" href="#crl-co-located-with-the-certificate-slot" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-a316f6a5">
+<div class="need_container docutils container" id="SNCB-9f6db011">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__crl_co_location">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -922,7 +923,7 @@ for revocation checking.</p></li>
 </section>
 <section id="mutation-default-deny-with-explicit-writer-uid">
 <h2>Mutation Default-Deny with Explicit Writer UID<a class="headerlink" href="#mutation-default-deny-with-explicit-writer-uid" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-ca899782">
+<div class="need_container docutils container" id="SNCB-435163c3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__deny_mutation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1000,6 +1001,10 @@ a shared access-control component across the daemon, but that refactoring is
 deferred. The <code class="docutils literal notranslate"><span class="pre">AccessPolicy</span></code> type is defined in
 <code class="docutils literal notranslate"><span class="pre">cert_management/interfaces/access_policy.hpp</span></code> and is composed into both
 <code class="docutils literal notranslate"><span class="pre">CertSlotConfig</span></code> and <code class="docutils literal notranslate"><span class="pre">TrustStoreConfig</span></code>.</p>
+<p>Creating a certificate-management context is not restricted; any connected
+client can create one, as for other context types. Operations on a client’s own
+certificates and session-scoped CRLs need no permission. Persistent slots and
+trust stores are protected by their access policy.</p>
 <p>Enforcement points:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
@@ -1065,13 +1070,13 @@ a configuration invariant; <code class="docutils literal notranslate"><span clas
 <p>—</p>
 </section>
 </section>
-<section id="provider-boundary-parsing-only-no-private-key-or-hsm-handle-crossing">
-<h2>Provider Boundary: Parsing Only; No Private Key or HSM Handle Crossing<a class="headerlink" href="#provider-boundary-parsing-only-no-private-key-or-hsm-handle-crossing" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-575404fc">
+<section id="provider-boundary-parser-operations-only-no-private-key-or-hsm-handle-crossing">
+<h2>Provider Boundary: Parser Operations Only; No Private Key or HSM Handle Crossing<a class="headerlink" href="#provider-boundary-parser-operations-only-no-private-key-or-hsm-handle-crossing" title="Link to this heading">#</a></h2>
+<div class="need_container docutils container" id="SNCB-4652995b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__provider_boundary">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">Provider Boundary — Parsing Only; No Private Key or HSM Handle Crossing</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">Provider Boundary — Parser Operations Only; No Private Key or HSM Handle Crossing</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -1087,7 +1092,7 @@ a configuration invariant; <code class="docutils literal notranslate"><span clas
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
-<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">The certificate management component receives DER or PEM bytes from a provider via ``ICertParser`` and stores an immutable ``CertObject`` value. Provider-specific handles (PKCS#11 object handles, HSM references), raw private keys, and provider internal types do not cross the certificate management boundary in either direction.</span></span></div>
+<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">The certificate management component delegates certificate parsing, encoding and CRL validation to the provider's ``ICertParser``. It passes certificate bytes in and stores the immutable ``CertObject`` value returned, and it passes ``CertObject`` values back for encoding and CRL validation. Provider-specific handles (PKCS#11 object handles, HSM references), raw private keys, and provider internal types do not cross the certificate management boundary in either direction.</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span></span></div>
@@ -1112,11 +1117,13 @@ a configuration invariant; <code class="docutils literal notranslate"><span clas
 </div>
 </div>
 <p>The certificate management core interacts with providers through one narrow
-interface: <code class="docutils literal notranslate"><span class="pre">ICertParser::ParseCertificate</span></code> converts raw bytes into an
-immutable <code class="docutils literal notranslate"><span class="pre">CertObject</span></code> value. No provider handle, HSM reference, or raw
-private key enters or leaves the core component. Provider context handlers
-(verification, CSR generation, format conversion) are separate objects created
-by the provider factory; they do not share types with the storage layer.</p>
+interface, <code class="docutils literal notranslate"><span class="pre">ICertParser</span></code>, which has four operations: <code class="docutils literal notranslate"><span class="pre">ParseCertificate</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ParseCertificates</span></code>, <code class="docutils literal notranslate"><span class="pre">EncodeCertificate</span></code>, and <code class="docutils literal notranslate"><span class="pre">ValidateCrl</span></code>.
+<code class="docutils literal notranslate"><span class="pre">ParseCertificate</span></code> converts raw bytes into an immutable <code class="docutils literal notranslate"><span class="pre">CertObject</span></code> value.
+No provider handle, HSM reference, or raw private key enters or leaves the core
+component. Provider context handlers (verification and CSR generation) are
+separate objects created by the provider factory; they do not share types with
+the certificate management core.</p>
 <section id="id10">
 <h3>Context<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <p>A cert management component that allows provider handles to cross its boundary
@@ -1148,9 +1155,10 @@ subject, issuer, serial number — extracted at parse time and cached.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">ICertFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">ICertHandler</span></code>, <code class="docutils literal notranslate"><span class="pre">ICertLoader</span></code>, and <code class="docutils literal notranslate"><span class="pre">ProviderCertHandle</span></code>
 were considered during early design and are not part of the
-implementation. Cert context operations (verify, CSR, convert, key extract)
-belong inside handlers created by <code class="docutils literal notranslate"><span class="pre">ICryptoHandlerFactory::CreateHandler</span></code>; they
-are not responsibilities of the storage component.</p>
+implementation. Cert context operations (verify, CSR, key extract) belong inside
+handlers created by <code class="docutils literal notranslate"><span class="pre">ICryptoHandlerFactory::CreateHandler</span></code>; they are not
+responsibilities of the storage component. Parsing, encoding and format
+conversion use <code class="docutils literal notranslate"><span class="pre">ICertParser</span></code> through the certificate management context.</p>
 <p>For CSR generation, signing requires the private key to remain inside the
 provider that owns it. The CSR handler therefore obtains a signature over the
 <code class="docutils literal notranslate"><span class="pre">TBSCertRequest</span></code> through a daemon-internal cross-context service rather than
@@ -1189,7 +1197,7 @@ expose.</p></li>
 </section>
 <section id="one-canonical-certificate-parser-selected-by-configuration">
 <h2>One Canonical Certificate Parser, Selected by Configuration<a class="headerlink" href="#one-canonical-certificate-parser-selected-by-configuration" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-d1074c65">
+<div class="need_container docutils container" id="SNCB-c945151b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__parser_authority">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1274,15 +1282,18 @@ deployment choice is not overridden.</p></li>
 <li><p>When it is empty, the provider selected for the certificate-management
 capability supplies the parser.</p></li>
 </ul>
-<p>Resolution is lazy on first slot-handler creation. <code class="docutils literal notranslate"><span class="pre">Initialize()</span></code> resolves
+<p>Resolution is lazy unless a parser provider is named. <code class="docutils literal notranslate"><span class="pre">Initialize()</span></code> resolves
 eagerly and returns the resolution error without exposing the parser, so a
-caller can fail fast at startup; <code class="docutils literal notranslate"><span class="pre">CertManagementModule::Create</span></code> invokes it only
-when a parser provider is explicitly configured, and returns no module when that
-configured provider cannot be honoured. A successful parser is cached by the shared
-factory. A failed resolution is not cached, so a later call
-retries once the provider set is complete. <code class="docutils literal notranslate"><span class="pre">SlotHandlerFactory::Create</span></code> returns
-the resolution error without creating a handler when no parser is available;
-the slot manager caches only successfully created handlers.</p>
+caller can fail fast at startup. <code class="docutils literal notranslate"><span class="pre">CertManagementModule::Create</span></code> invokes it only
+when a parser provider is named, and returns no module when resolution fails; the
+startup policy for that outcome is recorded in
+<code class="docutils literal notranslate"><span class="pre">dec_rec__crypto__module_startup_policy</span></code>. Otherwise the first slot-handler creation
+or CERT:MANAGEMENT context creation resolves the parser. A successful parser is
+cached by the shared factory. A failed resolution is not cached, so a later call
+retries once the provider set is complete. <code class="docutils literal notranslate"><span class="pre">SlotHandlerFactory::Create</span></code> and
+CERT:MANAGEMENT context creation return the resolution error without creating a
+handler when no parser is available; the slot manager caches only successfully
+created handlers.</p>
 <p>Context provider hints remain meaningful for context-scoped capabilities such as
 path validation and CSR generation. They do not select the parser.</p>
 </section>
@@ -1294,17 +1305,18 @@ path validation and CSR generation. They do not select the parser.</p>
 trust-store matching, slot caching, and anchor deduplication stay consistent.</p></li>
 <li><p>The parsing authority is a deployment decision rather than a compile-time one,
 without naming a concrete provider in the component.</p></li>
-<li><p>An explicitly configured parser provider that cannot be honoured is a startup
-failure, not a silent substitution.</p></li>
+<li><p>A pinned parser provider that cannot be honoured is a startup failure, not a
+silent substitution.</p></li>
 <li><p>Parser resolution costs one provider lookup for the life of the component.</p></li>
 </ul>
 <p><strong>Negative:</strong></p>
 <ul class="simple">
-<li><p>When no parser provider is configured and no provider offers the
-certificate-management capability, startup remains available but slot-handler
-creation fails. Operations requiring a slot handler, including slot state and
-writes, report the creation error even when they do not parse content. A later
-request retries creation; no restricted handler is cached.</p></li>
+<li><p>When no parser provider is named and no provider offers the certificate-management
+capability at startup, startup remains available. CERT:MANAGEMENT context creation
+and slot-handler creation fail with the resolution error until a provider is
+available. Operations that need a slot handler, including slot state and writes,
+report that error even when they do not parse content. Each request retries
+resolution; no restricted handler is cached.</p></li>
 <li><p>Because failed resolution is not cached, the diagnostic for a missing
 certificate-management provider is emitted on each attempt rather than once.</p></li>
 <li><p>A client cannot request a particular provider’s parsing behaviour. Deployments
@@ -1316,7 +1328,7 @@ express that through this component.</p></li>
 </section>
 <section id="a-trust-store-that-cannot-be-used-fails-closed-trust-increases-are-persisted-before-they-are-published">
 <h2>A Trust Store That Cannot Be Used Fails Closed; Trust Increases Are Persisted Before They Are Published<a class="headerlink" href="#a-trust-store-that-cannot-be-used-fails-closed-trust-increases-are-persisted-before-they-are-published" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-a91d16fe">
+<div class="need_container docutils container" id="SNCB-6ac5eadd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__trst_str_vdty">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1436,7 +1448,7 @@ are a separate concern from this decision.</p></li>
 </section>
 <section id="a-trust-store-state-without-a-deployment-path-is-held-in-memory-only">
 <h2>A Trust-Store State Without a Deployment Path Is Held in Memory Only<a class="headerlink" href="#a-trust-store-state-without-a-deployment-path-is-held-in-memory-only" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-6710939c">
+<div class="need_container docutils container" id="SNCB-ff281e9d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__trst_str_mem">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1521,6 +1533,94 @@ disabled after a restart.</p></li>
 <li><p>The persistence requirement <code class="docutils literal notranslate"><span class="pre">comp_req__crypto_cert_management__persistence</span></code> is met only for
 stores with a deployment path.</p></li>
 </ul>
+<p>—</p>
+</section>
+</section>
+<section id="public-key-bytes-are-fetched-on-export-not-carried-in-the-certificate-snapshot">
+<h2>Public Key Bytes Are Fetched on Export, Not Carried in the Certificate Snapshot<a class="headerlink" href="#public-key-bytes-are-fetched-on-export-not-carried-in-the-certificate-snapshot" title="Link to this heading">#</a></h2>
+<div class="need_container docutils container" id="SNCB-a3ff8550">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__crypto_cert_mgmt__public_key_export">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">Public Key Bytes Are Fetched on Export, Not Carried in the Certificate Snapshot</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">accepted</span></span></span></div>
+<div class="line"><span></span></div>
+<div class="line"><span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">doc__crypto_cert_management_architecture</span></span></div>
+<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">The certificate object view carries the public key's length and algorithm name in its snapshot. The key bytes are requested from the daemon when the caller exports them, into the caller's buffer, and the request carries the fingerprint the snapshot describes. The daemon refuses the request when the node no longer holds that certificate.</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span></span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#dec_rec__crypto_cert_mgmt__public_key_export" title="dec_rec__crypto_cert_mgmt__public_key_export">dec_rec__crypto_cert_mgmt__public_key_export</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Decision Record</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="id23">
+<h3>Context<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<p>A certificate view holds a snapshot of the certificate’s metadata, taken when it is created, and
+answers its field queries from that snapshot. The control plane bounds the size of a response
+payload. The public key of a certificate ranges from
+about 90 bytes for a P-256 key to about 2 KB for ML-DSA-65, so carrying the bytes in the metadata
+response would make lookups depend on key size and on that bound. Fetching the bytes when the view
+is created would add a round trip to every lookup. A slot can be rewritten after a view is created,
+so a request by node id alone could return the key of a different certificate than the snapshot
+describes.</p>
+</section>
+<section id="id24">
+<h3>Decision<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The metadata response carries the key length and the algorithm name. The view answers the size and
+algorithm queries from the snapshot.</p></li>
+<li><p>ExportPublicKey sends GET_CERTIFICATE_PUBLIC_KEY with the node id, the fingerprint from the
+snapshot, and the caller’s buffer. The daemon writes the key into the buffer only when the
+fingerprint matches.</p></li>
+<li><p>ExportPublicKey is the only method of the view that makes a daemon request. The other methods read
+the snapshot.</p></li>
+</ul>
+</section>
+<section id="id25">
+<h3>Consequences<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<p><strong>Positive:</strong></p>
+<ul class="simple">
+<li><p>Lookups do not depend on key size, and creating a view needs no request beyond the metadata
+lookup.</p></li>
+<li><p>Export writes straight into the caller’s buffer, so the library allocates nothing for the key.</p></li>
+<li><p>A key is returned only for the certificate the snapshot describes.</p></li>
+</ul>
+<p><strong>Negative:</strong></p>
+<ul class="simple">
+<li><p>Export makes a daemon request, so it fails with the daemon’s error when the node has been
+released.</p></li>
+<li><p>Reading a key costs one request per export, so the view is no longer free of IPC for this method.</p></li>
+</ul>
+<p>The requirement <code class="docutils literal notranslate"><span class="pre">comp_req__crypto_cert_mgmt__public_key_export</span></code> is met by this decision.</p>
 </section>
 </section>
 </section>
@@ -1596,7 +1696,7 @@ stores with a deployment path.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Consequences</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provider-boundary-parsing-only-no-private-key-or-hsm-handle-crossing">Provider Boundary: Parsing Only; No Private Key or HSM Handle Crossing</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provider-boundary-parser-operations-only-no-private-key-or-hsm-handle-crossing">Provider Boundary: Parser Operations Only; No Private Key or HSM Handle Crossing</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Context</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Decision</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Consequences</a></li>
@@ -1620,6 +1720,12 @@ stores with a deployment path.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Options</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Decision</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Consequences</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-key-bytes-are-fetched-on-export-not-carried-in-the-certificate-snapshot">Public Key Bytes Are Fetched on Export, Not Carried in the Certificate Snapshot</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Context</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Decision</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Consequences</a></li>
 </ul>
 </li>
 </ul>

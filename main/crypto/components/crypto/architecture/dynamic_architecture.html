@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
@@ -563,7 +563,7 @@ use <code class="docutils literal notranslate"><span class="pre">LoadKey()</span
 
 <span class="c1">// 2. Query key slot metadata</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key_mgmt</span><span class="o">-&gt;</span><span class="n">GetKeySlotInfo</span><span class="p">(</span><span class="n">slot</span><span class="p">).</span><span class="n">value</span><span class="p">();</span>
-<span class="c1">// info == {kOccupied, "AES-256", provider=2, compatible=[2,5]}</span>
+<span class="c1">// info == {kOccupied, "AES-256", primary_provider=2, compatible_providers=[5]}</span>
 
 <span class="c1">// 3. Use the same loaded key in two contexts — implicit conversion</span>
 <span class="n">CipherContextConfig</span><span class="w"> </span><span class="n">enc_config</span><span class="p">;</span>
